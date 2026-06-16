@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-matte-black: #080808;
+  --color-wine-dark: #0f0518;
+  --color-wine: #2a0b45;
+  --color-rose-gold: #c4a4e3;
+  --color-gold: #d4af37;
+  --color-gold-light: #f3e5ab;
+  --color-cream: #fdfbf7;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+  .bg-gradient-radial {
+    background-image: radial-gradient(var(--tw-gradient-stops));
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-matte-black);
+  overflow-x: hidden;
+  color: var(--color-cream);
+}
+
+/* Lenis Recommended CSS for smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
